@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#b4182b">
-<title>Điểm danh chiến dịch</title>
+<title>Cổng chiến dịch</title>
 <!--
-  Trang điểm danh chiến dịch — thuần HTML/CSS/JS, không thư viện, không gọi dịch vụ ngoài.
+  Cổng chiến dịch — thuần HTML/CSS/JS, không thư viện, không gọi dịch vụ ngoài.
   Dữ liệu đọc từ file CSV do người dùng chuẩn bị (mặc định: danh-sach.csv cùng thư mục).
   CSV: cột 1 = Tên đơn vị, cột 2 = Link chiến dịch (http/https), cột 3 = Nhóm (tùy chọn).
   Tham số địa chỉ: ?csv=ten-file.csv  &tieu-de=...  &mo-ta=...
-  Xem README.md mục "Trang điểm danh".
+  Xem README.md.
 -->
 <style>
   :root {
@@ -335,7 +335,7 @@
   .btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ring); }
   .btn-primary svg { width: 20px; height: 20px; }
 
-  /* ---------- Thanh điểm danh dưới cùng ---------- */
+  /* ---------- Thanh truy cập dưới cùng ---------- */
   .actionbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     background: color-mix(in srgb, var(--surface) 92%, transparent);
@@ -392,11 +392,11 @@
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-      Điểm danh
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      Cổng chiến dịch
     </p>
-    <h1 id="tieu-de">Điểm danh chiến dịch</h1>
-    <p class="desc" id="mo-ta">Gõ tên đơn vị (không dấu cũng được), chạm để chọn rồi bấm <strong>Điểm danh</strong> để mở trang chiến dịch của đơn vị.</p>
+    <h1 id="tieu-de">Cổng chiến dịch</h1>
+    <p class="desc" id="mo-ta">Tìm chiến dịch (gõ tên chiến dịch có dấu hoặc không dấu), chạm để chọn rồi bấm <strong>Truy cập</strong> để mở trang chiến dịch đã chọn.</p>
   </div>
 </header>
 
@@ -405,7 +405,7 @@
     <label class="search">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-             placeholder="Tìm tên đơn vị…" aria-label="Tìm tên đơn vị" disabled>
+             placeholder="Tìm chiến dịch…" aria-label="Tìm chiến dịch" disabled>
       <button class="clear" id="xoa" type="button" aria-label="Xóa nội dung tìm kiếm" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -416,11 +416,11 @@
 </div>
 
 <main class="wrap">
-  <section class="mine" id="cua-toi" aria-label="Đơn vị của tôi" hidden>
+  <section class="mine" id="cua-toi" aria-label="Truy cập gần nhất" hidden>
     <div class="mine-head">
       <span class="mine-tag">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
-        Đơn vị của tôi
+        Truy cập gần nhất
       </span>
       <button class="link-btn" id="quen" type="button">Bỏ ghi nhớ</button>
     </div>
@@ -431,19 +431,19 @@
       </div>
       <a class="btn-primary" id="dd-cua-toi" href="#" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        Điểm danh ngay
+        Truy cập ngay
       </a>
     </div>
   </section>
 
   <section class="state" id="dang-tai">
     <div class="spinner" aria-hidden="true"></div>
-    <p style="margin-top:14px">Đang tải danh sách đơn vị…</p>
+    <p style="margin-top:14px">Đang tải danh sách chiến dịch…</p>
   </section>
 
   <section class="state" id="loi" hidden>
     <svg class="big-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-    <h2 id="loi-tieu-de">Chưa có danh sách đơn vị</h2>
+    <h2 id="loi-tieu-de">Chưa có danh sách chiến dịch</h2>
     <p id="loi-noi-dung"></p>
     <p class="error-detail" id="loi-chi-tiet" hidden></p>
     <label class="dropzone" id="vung-tha">
@@ -453,12 +453,12 @@
     </label>
   </section>
 
-  <h2 class="section-title" id="tieu-de-ds" hidden>Tất cả đơn vị</h2>
+  <h2 class="section-title" id="tieu-de-ds" hidden>Tất cả chiến dịch</h2>
   <div class="grid" id="ds"></div>
 
   <section class="state" id="trong" hidden>
     <svg class="big-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg>
-    <h2>Không tìm thấy đơn vị</h2>
+    <h2>Không tìm thấy chiến dịch</h2>
     <p id="trong-noi-dung"></p>
     <button class="btn-ghost" id="xoa-loc" type="button">Xóa tìm kiếm</button>
   </section>
@@ -466,7 +466,7 @@
   <p class="note warn" id="canh-bao" hidden></p>
 
   <footer class="foot" id="chan-trang" hidden>
-    <p>Trang này chỉ mở đường dẫn chiến dịch của đơn vị bạn chọn, không thu thập thông tin cá nhân. Đơn vị đã ghi nhớ và giờ điểm danh chỉ lưu trên thiết bị này.</p>
+    <p>Trang chỉ mở đường dẫn chiến dịch, không thu thập thông tin cá nhân. Lịch sử truy cập chỉ lưu trên thiết bị này.</p>
     <p id="nguon-du-lieu"></p>
     <button class="link-btn" id="doi-file" type="button" hidden>Mở file CSV khác</button>
   </footer>
@@ -475,7 +475,7 @@
 <div class="actionbar" id="thanh-dd" hidden>
   <div class="wrap bar-inner">
     <div class="sel">
-      <span class="sel-label">Đơn vị đã chọn</span>
+      <span class="sel-label">Chiến dịch đã chọn</span>
       <span class="sel-name" id="ten-chon"></span>
     </div>
     <button class="icon-btn" id="chia-se" type="button" aria-label="Sao chép link" title="Sao chép link">
@@ -484,7 +484,7 @@
     </button>
     <a class="btn-primary" id="nut-dd" href="#" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-      Điểm danh
+      Truy cập
     </a>
   </div>
 </div>
@@ -599,7 +599,7 @@
 
   function giaiMa(buf) {
     try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
-    catch (e) { throw new Error('File không phải UTF-8. Hãy lưu lại dạng "CSV UTF-8" (Excel: Lưu thành → CSV UTF-8).'); }
+    catch (e) { throw new Error('File không phải UTF-8. Lưu lại dạng "CSV UTF-8" (Excel: Lưu thành → CSV UTF-8).'); }
   }
 
   // ---------- Lưu trên thiết bị ----------
@@ -613,12 +613,12 @@
   function ngay(ts) { var d = new Date(ts); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  function ghiDiemDanh(it) {
+  function ghiTruyCap(it) {
     var ls = lichSu();
     ls[it.link] = Date.now();
     ghi('lich-su', ls);
     ghi('cua-toi', { link: it.link, ten: it.ten });
-    thongBao('Đã mở trang chiến dịch: ' + it.ten);
+    thongBao('Đã mở chiến dịch: ' + it.ten);
     // Cập nhật giao diện sau khi tab mới đã mở.
     setTimeout(function () { veCuaToi(); veDanhSach(); }, 50);
   }
@@ -707,7 +707,7 @@
           var done = document.createElement('span');
           done.className = 'done-badge';
           done.innerHTML = SVG_CHECK;
-          done.appendChild(document.createTextNode('Đã điểm danh ' + gio(ts)));
+          done.appendChild(document.createTextNode('Đã truy cập ' + gio(ts)));
           meta.appendChild(done);
         }
         main.appendChild(meta);
@@ -727,21 +727,21 @@
     var dangLoc = tu.length || nhomChon;
     $('dem').innerHTML = '';
     $('dem').appendChild(document.createTextNode(
-      dangLoc ? 'Tìm thấy ' + kq.length + ' / ' + duLieu.length + ' đơn vị' : duLieu.length + ' đơn vị'));
+      dangLoc ? 'Tìm thấy ' + kq.length + ' / ' + duLieu.length + ' chiến dịch' : duLieu.length + ' chiến dịch'));
     var goiY = document.createElement('span');
     goiY.className = 'hint-desktop';
-    goiY.innerHTML = ' · <kbd>↑</kbd> <kbd>↓</kbd> để chọn, <kbd>Enter</kbd> để điểm danh';
+    goiY.innerHTML = ' · <kbd>↑</kbd> <kbd>↓</kbd> để chọn, <kbd>Enter</kbd> để truy cập';
     $('dem').appendChild(goiY);
 
     $('trong').hidden = kq.length > 0;
     if (!kq.length) {
       $('trong-noi-dung').textContent = q.trim()
-        ? 'Không có đơn vị nào khớp “' + q.trim() + '”' + (nhomChon ? ' trong nhóm “' + nhomChon + '”' : '') + '. Hãy thử gõ ngắn hơn.'
-        : 'Nhóm này không có đơn vị nào.';
+        ? 'Không có chiến dịch khớp “' + q.trim() + '”' + (nhomChon ? ' trong nhóm “' + nhomChon + '”' : '') + '. Thử gõ ngắn hơn.'
+        : 'Nhóm này chưa có chiến dịch.';
     }
     $('xoa').hidden = !q;
     $('tieu-de-ds').hidden = !(!tu.length && !$('cua-toi').hidden);
-    $('tieu-de-ds').textContent = nhomChon ? nhomChon : 'Tất cả đơn vị';
+    $('tieu-de-ds').textContent = nhomChon ? nhomChon : 'Tất cả chiến dịch';
   }
 
   function veNhom() {
@@ -783,8 +783,8 @@
     var ts = lichSu()[it.link];
     var tt = $('tt-cua-toi');
     tt.classList.toggle('done', laHomNay(ts));
-    tt.textContent = laHomNay(ts) ? '✓ Hôm nay đã điểm danh lúc ' + gio(ts)
-      : ts ? 'Lần trước: ' + ngay(ts) + ' lúc ' + gio(ts) : 'Chưa điểm danh trên thiết bị này';
+    tt.textContent = laHomNay(ts) ? '✓ Hôm nay đã truy cập lúc ' + gio(ts)
+      : ts ? 'Lần trước: ' + ngay(ts) + ' lúc ' + gio(ts) : 'Chưa truy cập trên thiết bị này';
   }
 
   function veThanhDiemDanh() {
@@ -793,7 +793,7 @@
     var it = duLieu[chon];
     $('ten-chon').textContent = it.ten;
     $('nut-dd').href = it.link;
-    $('nut-dd').setAttribute('aria-label', 'Điểm danh cho ' + it.ten);
+    $('nut-dd').setAttribute('aria-label', 'Mở chiến dịch ' + it.ten);
     bar.hidden = false;
     document.body.classList.add('has-bar');
   }
@@ -851,12 +851,12 @@
     $('loi').hidden = true;
     $('chan-trang').hidden = false;
     $('q').disabled = false;
-    $('nguon-du-lieu').textContent = 'Dữ liệu: ' + tenNguon + ' · ' + duLieu.length + ' đơn vị.';
+    $('nguon-du-lieu').textContent = 'Dữ liệu: ' + tenNguon + ' · ' + duLieu.length + ' chiến dịch.';
 
     var cb = $('canh-bao');
     if (kq.loi.length) {
       var dsDong = kq.loi.slice(0, 8).join(', ') + (kq.loi.length > 8 ? '…' : '');
-      cb.textContent = '⚠ Đã bỏ qua ' + kq.loi.length + ' dòng thiếu tên hoặc link không hợp lệ (dòng ' + dsDong + ' trong file CSV).';
+      cb.textContent = '⚠ Bỏ qua ' + kq.loi.length + ' dòng thiếu tên hoặc link không hợp lệ (dòng ' + dsDong + ').';
       cb.hidden = false;
     } else cb.hidden = true;
 
@@ -882,7 +882,7 @@
       napVanBan(giaiMa(buf), file.name);
       $('doi-file').hidden = false;
     }).catch(function (e) {
-      hienChonFile('Không đọc được file', 'Hãy kiểm tra lại file CSV rồi chọn lại.', e.message);
+      hienChonFile('Không đọc được file', 'Kiểm tra lại file CSV rồi chọn lại.', e.message);
       duLieu = []; cacNhom = []; chon = -1; hienThi = [];
       $('ds').textContent = '';
       $('dem').textContent = '';
@@ -908,7 +908,7 @@
     try { url = new URL(nguon, location.href); } catch (e) { url = null; }
     // Chỉ đọc CSV trên CÙNG trang web, tránh bị gắn danh sách link lạ qua địa chỉ.
     if (!url || (location.protocol !== 'file:' && url.origin !== location.origin)) {
-      hienChonFile('Địa chỉ file CSV không hợp lệ', 'Tham số ?csv= chỉ được trỏ tới file nằm trên cùng trang web này.', nguon);
+      hienChonFile('Địa chỉ file CSV không hợp lệ', 'Tham số ?csv= chỉ nhận file trên cùng trang web.', nguon);
       return;
     }
     fetch(url.href, { cache: 'no-cache' }).then(function (r) {
@@ -918,11 +918,11 @@
       napVanBan(giaiMa(buf), nguon);
     }).catch(function (e) {
       if (location.protocol === 'file:') {
-        hienChonFile('Chọn file danh sách đơn vị',
-          'Bạn đang mở trang trực tiếp trên máy nên trình duyệt không cho tự đọc file ' + nguon + '. Hãy chọn file CSV danh sách đơn vị.');
+        hienChonFile('Chọn file danh sách chiến dịch',
+          'Trang đang mở trực tiếp trên máy, trình duyệt không cho tự đọc file ' + nguon + '. Chọn file CSV danh sách chiến dịch.');
       } else {
-        hienChonFile('Chưa tải được danh sách đơn vị',
-          'Hãy đặt file ' + nguon + ' cùng thư mục với trang này, hoặc chọn file CSV từ máy.', e.message);
+        hienChonFile('Chưa tải được danh sách chiến dịch',
+          'Đặt file ' + nguon + ' cùng thư mục với trang, hoặc chọn file CSV từ máy.', e.message);
       }
     });
   }
@@ -944,7 +944,7 @@
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (chon >= 0 && hienThi.indexOf(chon) >= 0) $('nut-dd').click();
-      else if (hienThi.length) chonDonVi(hienThi[0], true);   // Enter lần 1: chọn; lần 2: điểm danh
+      else if (hienThi.length) chonDonVi(hienThi[0], true);   // Enter lần 1: chọn; lần 2: truy cập
       if (chamManHinh) $('q').blur();
     } else if (e.key === 'Escape') {
       if ($('q').value) { $('q').value = ''; veCuaToi(); veDanhSach(); }
@@ -968,24 +968,24 @@
     if (b) chonDonVi(+b.dataset.i, false);
   });
   $('ds').addEventListener('dblclick', function (e) {
-    // Máy tính: nhấp đúp = điểm danh luôn.
+    // Máy tính: nhấp đúp = truy cập luôn.
     var b = e.target.closest('.item');
     if (b && chuotPhim) { chonDonVi(+b.dataset.i, false); $('nut-dd').click(); }
   });
   $('nut-dd').addEventListener('click', function (e) {
     if (chon < 0) { e.preventDefault(); return; }
-    ghiDiemDanh(duLieu[chon]);
+    ghiTruyCap(duLieu[chon]);
   });
   $('dd-cua-toi').addEventListener('click', function (e) {
     var i = +this.dataset.i;
     if (!(i >= 0 && duLieu[i])) { e.preventDefault(); return; }
-    ghiDiemDanh(duLieu[i]);
+    ghiTruyCap(duLieu[i]);
   });
   $('quen').addEventListener('click', function () {
     xoa('cua-toi');
     veCuaToi();
     veDanhSach();
-    thongBao('Đã bỏ ghi nhớ đơn vị');
+    thongBao('Đã bỏ ghi nhớ');
   });
 
   // Điện thoại: chia sẻ qua Zalo/Messenger…; máy tính: sao chép link.
@@ -1002,7 +1002,7 @@
       return;
     }
     saoChep(it.link).then(function (ok) {
-      thongBao(ok ? 'Đã sao chép link của ' + it.ten : 'Không sao chép được, link: ' + it.link);
+      thongBao(ok ? 'Đã sao chép link: ' + it.ten : 'Không sao chép được. Link: ' + it.link);
     });
   });
 
@@ -1033,7 +1033,7 @@
     if (f) docFile(f);
   });
 
-  // Quay lại tab sau khi điểm danh (hoặc qua ngày mới) → cập nhật trạng thái.
+  // Quay lại tab sau khi truy cập (hoặc qua ngày mới) → cập nhật trạng thái.
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && duLieu.length) { veCuaToi(); veDanhSach(); }
   });
