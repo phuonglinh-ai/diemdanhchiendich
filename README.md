@@ -1,4 +1,4 @@
-# Cổng chiến dịch
+# Cổng Chiến dịch
 
 Cổng truy cập các link chiến dịch (*Campaign Hub*): trang web tĩnh để **tìm và mở đúng link chiến dịch** chỉ với một chạm.
 Chỉ có một file `index.html` — không cần cài đặt, không thư viện, không máy chủ riêng, chạy tốt trên điện thoại và máy tính.
@@ -13,7 +13,7 @@ Danh sách chiến dịch đọc từ **file CSV** nên thay đổi dữ liệu 
 - [Bắt đầu nhanh](#bắt-đầu-nhanh)
 - [Định dạng file CSV](#định-dạng-file-csv)
 - [Triển khai lên web](#triển-khai-lên-web)
-- [Tham số địa chỉ](#tham-số-địa-chỉ)
+- [Tên tỉnh (`province-name`)](#tên-tỉnh-province-name)
 - [Hướng dẫn sử dụng](#hướng-dẫn-sử-dụng)
 - [Quyền riêng tư](#quyền-riêng-tư)
 - [Trình duyệt hỗ trợ](#trình-duyệt-hỗ-trợ)
@@ -32,7 +32,7 @@ Danh sách chiến dịch đọc từ **file CSV** nên thay đổi dữ liệu 
 - 🔗 **Chia sẻ / sao chép link**: điện thoại mở bảng chia sẻ (Zalo, Messenger…), máy tính sao chép vào bộ nhớ tạm.
 - ⌨️ **Phím tắt** trên máy tính: `/` `↑` `↓` `Enter` `Esc`, nhấp đúp để truy cập.
 - 🌗 Tự theo **chế độ sáng/tối** của thiết bị; giao diện co giãn theo màn hình.
-- 🗂️ **Một trang dùng cho nhiều danh sách**: đổi file CSV và tiêu đề qua địa chỉ.
+- 🗂️ **Dùng cho nhiều tỉnh**: mỗi tỉnh một thư mục, tên tỉnh đặt trong biến `province-name`.
 
 ## Bắt đầu nhanh
 
@@ -90,7 +90,7 @@ Trang là file tĩnh nên đặt được ở bất kỳ đâu phục vụ file 
 
 1. Đẩy repository lên GitHub (`index.html`, `danh-sach.csv`, `README.md`).
 2. **Settings → Pages → Build and deployment**: chọn *Deploy from a branch*, chọn nhánh (VD `main`) và thư mục gốc (`/ (root)`).
-3. Sau ít phút, trang chạy tại `https://<tài-khoản>.github.io/<repository>/` — không cần thêm tham số gì.
+3. Sau ít phút, trang chạy tại `https://<tài-khoản>.github.io/<repository>/` — hiện tiêu đề mặc định "Cổng Chiến dịch".
 
 > [!NOTE]
 > Repository công khai thì ai cũng xem được `danh-sach.csv`. Danh sách link chiến dịch vốn là link công khai,
@@ -98,30 +98,37 @@ Trang là file tĩnh nên đặt được ở bất kỳ đâu phục vụ file 
 
 ### Máy chủ web của cơ quan / hosting
 
-Chép `index.html` và `danh-sach.csv` vào cùng một thư mục trên máy chủ là xong.
+Chép `index.html` và `danh-sach.csv` vào cùng một thư mục trên máy chủ, rồi điền
+[tên tỉnh](#tên-tỉnh-province-name) vào `index.html`. Nhiều tỉnh trên cùng một hosting thì mỗi tỉnh một thư mục:
+
+```text
+quang-tri/
+├── index.html      # province-name = "Quảng Trị"
+└── danh-sach.csv   # danh sách chiến dịch của Quảng Trị
+thanh-hoa/
+├── index.html      # province-name = "Thanh Hóa"
+└── danh-sach.csv
+```
 
 ### Cập nhật danh sách
 
 Chỉ cần thay file CSV. Trang luôn tải lại CSV mới (không dùng bản lưu tạm), không phải sửa `index.html`.
 
-## Tham số địa chỉ
+## Tên tỉnh (`province-name`)
 
-| Tham số | Ý nghĩa | Mặc định |
-|---|---|---|
-| `csv` | File CSV cần đọc (đường dẫn tương đối) | `danh-sach.csv` |
-| `tieu-de` | Tiêu đề lớn đầu trang (đồng thời là tiêu đề tab) | `Cổng chiến dịch` |
-| `mo-ta` | Dòng mô tả dưới tiêu đề | câu hướng dẫn mặc định |
+Tiêu đề trang = **Cổng Chiến dịch** + tên tỉnh. Tên tỉnh điền ở **đầu file** `index.html`, ngay dưới thẻ `<title>`:
 
-Ví dụ — một trang dùng cho hai tỉnh:
-
-```text
-https://example.com/diem-danh/?csv=thanh-hoa.csv&tieu-de=Cổng chiến dịch Thanh Hóa
-https://example.com/diem-danh/?csv=son-la.csv&tieu-de=Cổng chiến dịch Sơn La
+```html
+<meta name="province-name" content="Quảng Trị">
 ```
 
-> [!IMPORTANT]
-> `csv` chỉ nhận file nằm trên **cùng trang web** với `index.html`. Địa chỉ trỏ sang trang web khác bị từ chối,
-> để không ai gắn được danh sách link lạ vào trang.
+| Giá trị `content` | Tiêu đề lớn và tên tab |
+|---|---|
+| `Quảng Trị` | Cổng Chiến dịch Quảng Trị |
+| `tỉnh Quảng Trị` | Cổng Chiến dịch tỉnh Quảng Trị |
+| để trống (hoặc xóa dòng này) | Cổng Chiến dịch |
+
+Trang không nhận tham số nào trên địa chỉ: luôn đọc file `danh-sach.csv` cùng thư mục.
 
 ## Hướng dẫn sử dụng
 
@@ -159,7 +166,7 @@ Chrome, Edge, Firefox, Safari bản mới (máy tính và điện thoại). Khô
 <details>
 <summary><b>Mở trang thấy "Chưa tải được danh sách chiến dịch"?</b></summary>
 
-File CSV không nằm cùng thư mục với `index.html`, sai tên, hoặc tham số `csv` trỏ sai.
+File `danh-sach.csv` không nằm cùng thư mục với `index.html`, hoặc sai tên file.
 Kiểm tra tên file (phân biệt hoa/thường trên nhiều máy chủ) và đường dẫn.
 </details>
 
@@ -185,7 +192,7 @@ Xem dòng cảnh báo cuối trang: dòng thiếu tên hoặc link không bắt 
 <details>
 <summary><b>Đổi màu, chữ trên trang?</b></summary>
 
-Tiêu đề và mô tả đổi qua <a href="#tham-số-địa-chỉ">tham số địa chỉ</a>.
+Tên tỉnh trong tiêu đề đổi qua biến <a href="#tên-tỉnh-province-name"><code>province-name</code></a>.
 Màu sắc nằm trong các biến CSS ở đầu thẻ <code>&lt;style&gt;</code> của <code>index.html</code>
 (<code>--primary</code>, <code>--hero</code>…), có bộ riêng cho chế độ tối.
 </details>

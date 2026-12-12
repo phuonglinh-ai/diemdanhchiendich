@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#b4182b">
-<title>Cổng chiến dịch</title>
+<title>Cổng Chiến dịch</title>
+<!-- Tên tỉnh: ghép sau "Cổng Chiến dịch". Để trống = chỉ hiện "Cổng Chiến dịch". -->
+<meta name="province-name" content="">
 <!--
-  Cổng chiến dịch — thuần HTML/CSS/JS, không thư viện, không gọi dịch vụ ngoài.
-  Dữ liệu đọc từ file CSV do người dùng chuẩn bị (mặc định: danh-sach.csv cùng thư mục).
+  Cổng Chiến dịch — thuần HTML/CSS/JS, không thư viện, không gọi dịch vụ ngoài.
+  Dữ liệu đọc từ file danh-sach.csv cùng thư mục (mở thẳng trên máy thì chọn file CSV).
   CSV: cột 1 = Tên đơn vị, cột 2 = Link chiến dịch (http/https), cột 3 = Nhóm (tùy chọn).
-  Tham số địa chỉ: ?csv=ten-file.csv  &tieu-de=...  &mo-ta=...
+  Tên tỉnh: điền vào <meta name="province-name" content="..."> ở đầu file.
   Xem README.md.
 -->
 <style>
@@ -393,9 +395,9 @@
   <div class="wrap">
     <p class="eyebrow">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      Cổng chiến dịch
+      Cổng Chiến dịch
     </p>
-    <h1 id="tieu-de">Cổng chiến dịch</h1>
+    <h1 id="tieu-de">Cổng Chiến dịch</h1>
     <p class="desc" id="mo-ta">Tìm chiến dịch (gõ tên chiến dịch có dấu hoặc không dấu), chạm để chọn rồi bấm <strong>Truy cập</strong> để mở trang chiến dịch đã chọn.</p>
   </div>
 </header>
@@ -496,8 +498,8 @@
   'use strict';
 
   var CSV_MAC_DINH = 'danh-sach.csv';
+  var TEN_TRANG = 'Cổng Chiến dịch';
   var $ = function (id) { return document.getElementById(id); };
-  var thamSo = new URLSearchParams(location.search);
   var chamManHinh = window.matchMedia('(pointer: coarse)').matches;
   var chuotPhim = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -899,19 +901,15 @@
   }
 
   function khoiDong() {
-    var td = thamSo.get('tieu-de'), mt = thamSo.get('mo-ta');
-    if (td) { $('tieu-de').textContent = td; document.title = td; }
-    if (mt) $('mo-ta').textContent = mt;
+    // Tiêu đề = "Cổng Chiến dịch" + tên tỉnh (thẻ meta province-name); trống thì chỉ "Cổng Chiến dịch".
+    var meta = document.querySelector('meta[name="province-name"]');
+    var tinh = meta ? (meta.getAttribute('content') || '').trim().replace(/\s+/g, ' ') : '';
+    var tieuDe = tinh ? TEN_TRANG + ' ' + tinh : TEN_TRANG;
+    $('tieu-de').textContent = tieuDe;
+    document.title = tieuDe;
 
-    var nguon = thamSo.get('csv') || CSV_MAC_DINH;
-    var url;
-    try { url = new URL(nguon, location.href); } catch (e) { url = null; }
-    // Chỉ đọc CSV trên CÙNG trang web, tránh bị gắn danh sách link lạ qua địa chỉ.
-    if (!url || (location.protocol !== 'file:' && url.origin !== location.origin)) {
-      hienChonFile('Địa chỉ file CSV không hợp lệ', 'Tham số ?csv= chỉ nhận file trên cùng trang web.', nguon);
-      return;
-    }
-    fetch(url.href, { cache: 'no-cache' }).then(function (r) {
+    var nguon = CSV_MAC_DINH;
+    fetch(nguon, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('Không tải được ' + nguon + ' (mã ' + r.status + ').');
       return r.arrayBuffer();
     }).then(function (buf) {
