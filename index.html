@@ -847,7 +847,9 @@
     cacNhom = kq.nhom;
     nhomChon = '';
     chon = -1;
-    khoaLuu = 'diemdanh:' + tenNguon;
+    // Thêm thư mục của trang để các site chung domain (subpath) không ghi đè dữ liệu của nhau.
+    // Bỏ tên file ở cuối: "/sonlamedia/" và "/sonlamedia/index.html" dùng chung một khóa.
+    khoaLuu = 'diemdanh:' + location.pathname.replace(/[^\/]*$/, '') + ':' + tenNguon;
 
     $('dang-tai').hidden = true;
     $('loi').hidden = true;
